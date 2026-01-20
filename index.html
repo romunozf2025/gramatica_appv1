@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✍️ Maestro de Gramática ✍️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- SIDEBAR IZQUIERDA - Progreso -->
+        <aside class="sidebar-left">
+            <div class="info-card">
+                <h2>📊 Tu Progreso</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalCompleted">0</div>
+                        <div class="stat-label">Completados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="currentLevel">1</div>
+                        <div class="stat-label">Nivel Actual</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="level-section">
+                    <div class="level-header">
+                        <div class="level-title" id="levelTitle">Nivel 1: Mayúsculas Básicas</div>
+                        <div class="progress-info">
+                            Ejercicio <span id="currentEx">1</span>/6
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill">0/6</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL - Centro -->
+        <main class="main-content">
+            <h1>✍️ Maestro de Gramática ✍️</h1>
+
+            <div class="exercise-area">
+                <div class="sentence-label">📝 Escribe esta frase correctamente:</div>
+                <div class="target-sentence" id="targetSentence"></div>
+                <div class="input-container">
+                    <textarea id="userInput" placeholder="Escribe aquí la frase correctamente..." rows="3"></textarea>
+                </div>
+
+                <div class="comparison-box" id="comparisonBox">
+                    <div class="comparison-title">⚠️ Revisa los errores marcados:</div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Lo que escribiste:</div>
+                        <div class="comparison-text" id="userComparison"></div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-label">Debería ser:</div>
+                        <div class="comparison-text" id="correctComparison"></div>
+                    </div>
+                    <div class="error-hints" id="errorHints"></div>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="buttons">
+                    <button class="btn-check" id="checkBtn">Verificar ✓</button>
+                    <button class="btn-next" id="nextBtn" style="display:none;">Siguiente ➡️</button>
+                    <button class="btn-reset" id="resetBtn">Reintentar 🔄</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- SIDEBAR DERECHA - Instrucciones -->
+        <aside class="sidebar-right">
+            <div class="info-card">
+                <div class="instruction-box">
+                    <div class="instruction-title">📝 Instrucciones:</div>
+                    <div class="instruction-text" id="instructions"></div>
+                    <div class="example-box">
+                        <div class="example-label">Ejemplo:</div>
+                        <div class="example-text">
+                            <span class="example-incorrect" id="exampleIncorrect"></span>
+                            <span class="example-arrow">→</span>
+                            <span class="example-correct" id="exampleCorrect"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <h2>🎉 ¡EXCELENTE! 🎉</h2>
+            <p id="modalMessage"></p>
+            <button class="btn-next" onclick="closeModal()">¡Continuar!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
